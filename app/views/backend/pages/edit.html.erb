@@ -1,0 +1,147 @@
+<%= render 'shared/navbar1' %>
+
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+      
+      <!-- Vibrant Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="bg-gradient-to-b from-purple-600 to-indigo-600 p-6 rounded-2xl shadow-xl">
+          <h2 class="text-xl font-bold text-white mb-6 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+            </svg>
+            Quick Actions
+          </h2>
+          <ul class="space-y-4">
+            <li>
+              <%= link_to backend_pages_path, class: "flex items-center text-purple-100 hover:text-white transition-colors group" do %>
+                <span class="w-2 h-2 rounded-full bg-white mr-3 group-hover:animate-pulse"></span>
+                All Pages
+              <% end %>
+            </li>
+            <li>
+              <%= link_to new_backend_page_path, class: "flex items-center text-purple-100 hover:text-white transition-colors group" do %>
+                <span class="w-2 h-2 rounded-full bg-white mr-3 group-hover:animate-pulse"></span>
+                New Page
+              <% end %>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="lg:col-span-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-white/20 backdrop-blur-sm">
+          <!-- Header -->
+          <div class="mb-8 pb-6 border-b border-gray-200/50">
+            <h1 class="text-4xl font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600">
+              Edit: <%= @page.title %>
+            </h1>
+            <div class="flex items-center text-sm text-gray-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Last edited <%= time_ago_in_words(@page.updated_at) %> ago
+            </div>
+          </div>
+
+          <%= form_with(model: [:backend, @page], local: true) do |form| %>
+            <% if @page.errors.any? %>
+              <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-lg shadow-sm">
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div class="ml-3">
+                    <h3 class="text-sm font-medium text-red-800">
+                      <%= pluralize(@page.errors.count, "error") %> prohibited this page from being saved:
+                    </h3>
+                    <div class="mt-2 text-sm text-red-700">
+                      <ul class="list-disc pl-5 space-y-1">
+                        <% @page.errors.full_messages.each do |msg| %>
+                          <li><%= msg %></li>
+                        <% end %>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+
+            <!-- General Info Section -->
+            <div class="space-y-8 mb-10">
+              <h3 class="text-lg font-bold text-gray-700 border-l-4 border-indigo-500 pl-3">General Information</h3>
+              
+              <div class="bg-gray-50 p-5 rounded-xl">
+                <%= form.label :title, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                <%= form.text_field :title, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-lg p-3 bg-white/70" %>
+              </div>
+
+              <div class="bg-gray-50 p-5 rounded-xl">
+                <%= form.label :slug, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                <%= form.text_field :slug, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-lg p-3 bg-white/70" %>
+              </div>
+
+              <div class="bg-gray-50 p-5 rounded-xl">
+                <%= form.label :content, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                <%= form.text_area :content, rows: 8, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+              </div>
+            </div>
+
+            <!-- Contact Info Section -->
+            <div class="space-y-8 mb-10">
+              <h3 class="text-lg font-bold text-gray-700 border-l-4 border-indigo-500 pl-3">Contact Details</h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl">
+                  <%= form.label :phone, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                  <%= form.text_field :phone, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl">
+                  <%= form.label :email, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                  <%= form.email_field :email, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+                </div>
+
+                <div class="md:col-span-2 bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl">
+                  <%= form.label :address, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                  <%= form.text_area :address, rows: 2, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+                </div>
+
+                <div class="md:col-span-2 bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl">
+                  <%= form.label :contact_info, class: "block text-sm font-medium text-gray-700 mb-1" %>
+                  <%= form.text_area :contact_info, rows: 3, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+                </div>
+              </div>
+            </div>
+
+            <!-- About Info Section -->
+            <div class="space-y-8 mb-10">
+              <h3 class="text-lg font-bold text-gray-700 border-l-4 border-indigo-500 pl-3">About Section</h3>
+
+              <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-5 rounded-xl">
+                <%= form.label :about_description1, "First Paragraph", class: "block text-sm font-medium text-gray-700 mb-1" %>
+                <%= form.text_area :about_description1, rows: 4, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+              </div>
+
+              <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-5 rounded-xl">
+                <%= form.label :about_description2, "Second Paragraph", class: "block text-sm font-medium text-gray-700 mb-1" %>
+                <%= form.text_area :about_description2, rows: 4, class: "mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white/70" %>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-end">
+              <%= form.submit "Save Changes", class: "inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold rounded-xl hover:from-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 shadow-lg transition-all" %>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

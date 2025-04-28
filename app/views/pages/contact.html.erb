@@ -1,0 +1,79 @@
+<%= render 'shared/local' %>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white overflow-hidden">
+  <div class="absolute inset-0 opacity-30">
+    <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Background">
+  </div>
+  <div class="relative max-w-7xl mx-auto px-6 py-32 text-center">
+    <h1 class="text-5xl font-bold mb-4 drop-shadow-lg">Let's Connect</h1>
+    <p class="text-xl font-light max-w-2xl mx-auto">Have questions? Need help? Drop us a message and we'll get back to you soon!</p>
+  </div>
+</section>
+
+<!-- Contact Information & Form -->
+<section class="bg-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <!-- Contact Info -->
+      <div class="space-y-6">
+        <h2 class="text-3xl font-extrabold text-indigo-700">Contact Details</h2>
+        <% if @page.contact_info.present? %>
+          <p class="text-gray-600"><%= simple_format @page.contact_info %></p>
+        <% end %>
+
+        <div class="space-y-4">
+          <% if @page.address.present? %>
+            <div class="flex items-start">
+              <div class="bg-indigo-100 text-indigo-600 rounded-full p-2">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 12.414m0 0L9.172 8.172a4 4 0 115.656 5.656z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <div class="ml-4">
+                <h4 class="text-lg font-medium">Address</h4>
+                <p class="text-gray-600 whitespace-pre-line"><%= @page.address %></p>
+              </div>
+            </div>
+          <% end %>
+
+          <% if @page.phone.present? %>
+            <div class="flex items-start">
+              <div class="bg-pink-100 text-pink-600 rounded-full p-2">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m6 8l-4 4m0 0l-4-4m4 4V7"></path>
+                </svg>
+              </div>
+              <div class="ml-4">
+                <h4 class="text-lg font-medium">Phone</h4>
+                <p class="text-gray-600"><%= @page.phone %></p>
+              </div>
+            </div>
+          <% end %>
+
+          <% if @page.email.present? %>
+            <div class="flex items-start">
+              <div class="bg-green-100 text-green-600 rounded-full p-2">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12h2a2 2 0 002-2V7a2 2 0 00-2-2h-2M8 12H6a2 2 0 01-2-2V7a2 2 0 012-2h2m0 0v8m8-8v8"></path>
+                </svg>
+              </div>
+              <div class="ml-4">
+                <h4 class="text-lg font-medium">Email</h4>
+                <p class="text-gray-600"><%= @page.email %></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Decorative Illustration -->
+      <div class="hidden md:block">
+        <img class="rounded-lg shadow-lg" src="https://media.istockphoto.com/id/1365543480/video/contact-us-concept.jpg?s=640x640&k=20&c=G16GzQ4uJKlITww2ArmKNB9UKb1-IT2eyJrUxkUmAIY=" alt="Contact Us">
+      </div>
+
+    </div>
+  </div>
+</section>

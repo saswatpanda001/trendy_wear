@@ -1,0 +1,32 @@
+<!-- app/views/products/_product_card.html.erb -->
+<div class="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 rounded-lg shadow-xl overflow-hidden hover:scale-105 transition-all duration-300 transform">
+  <%= link_to product_path(product), class: "block" do %>
+    <% if product.image.attached? %>
+      <%= image_tag product.image.variant(resize_to_limit: [400, 400]), class: "w-full h-48 object-cover transition-transform duration-500 transform group-hover:scale-110" %>
+    <% else %>
+    <div class="bg-gray-300 rounded-xl flex items-center justify-center h-80 hover:bg-gray-400 transition-all">
+    <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmFzaGlvbiUyMGNsb3RoaW5nfGVufDB8fDB8fHww" class="w-full h-full object-cover rounded-xl" alt="No image available"/>
+  </div>
+    <% end %>
+
+    <div class="p-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-2xl font-bold text-white hover:text-indigo-300 transition-colors">
+            <%= product.name %>
+          </h3>
+          <p class="mt-2 text-md text-white opacity-80"><%= product.category.name %></p>
+        </div>
+        <p class="text-xl font-semibold text-white"><%= number_to_currency(product.price) %></p>
+      </div>
+      
+      <p class="mt-4 text-sm text-white opacity-90 line-clamp-3"><%= product.description %></p>
+      
+      <% if product.on_sale? %>
+        <span class="inline-flex items-center mt-3 px-3 py-1 rounded-full text-xs font-medium bg-white text-red-600">
+          <i class="fas fa-tag mr-1"></i> On Sale
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+</div>

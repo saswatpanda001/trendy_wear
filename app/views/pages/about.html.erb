@@ -1,0 +1,85 @@
+<%= render 'shared/local' %>
+
+<!-- Hero Banner -->
+<section class="relative bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-white">
+  <div class="max-w-7xl mx-auto px-6 py-32 text-center">
+    <h1 class="text-5xl font-extrabold leading-tight">Brighten Your Home with Us!</h1>
+    <p class="mt-6 text-xl">Unique furniture and decor designed to inspire and delight.</p>
+    <div class="mt-8">
+      <%= link_to "Explore Collection", products_path, class: "inline-block bg-white text-pink-600 font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-pink-50 transition" %>
+    </div>
+  </div>
+</section>
+
+<!-- Colorful Categories -->
+<section class="py-16 bg-gradient-to-b from-yellow-100 via-pink-100 to-purple-100">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Browse by Category</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="bg-white p-6 rounded-2xl shadow-lg text-center hover:scale-105 transition">
+        <img src="https://via.placeholder.com/150" alt="Living Room" class="mx-auto mb-4 rounded-full bg-pink-200 p-4">
+        <h3 class="text-xl font-semibold text-gray-700">Living Room</h3>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg text-center hover:scale-105 transition">
+        <img src="https://via.placeholder.com/150" alt="Bedroom" class="mx-auto mb-4 rounded-full bg-yellow-200 p-4">
+        <h3 class="text-xl font-semibold text-gray-700">Bedroom</h3>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg text-center hover:scale-105 transition">
+        <img src="https://via.placeholder.com/150" alt="Kitchen" class="mx-auto mb-4 rounded-full bg-purple-200 p-4">
+        <h3 class="text-xl font-semibold text-gray-700">Kitchen</h3>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg text-center hover:scale-105 transition">
+        <img src="https://via.placeholder.com/150" alt="Office" class="mx-auto mb-4 rounded-full bg-green-200 p-4">
+        <h3 class="text-xl font-semibold text-gray-700">Office</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold text-gray-800 mb-6"><%= @page.title %></h2>
+
+    <% if @page.about_description1.present? %>
+      <div class="text-lg text-gray-600 mb-10 leading-relaxed">
+        <%= simple_format @page.about_description1 %>
+      </div>
+    <% end %>
+
+    <% if @page.about_description2.present? %>
+      <div class="text-lg text-gray-600 mt-10 pt-10 border-t border-gray-300 leading-relaxed">
+        <%= simple_format @page.about_description2 %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-16 bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Hear from Happy Customers</h2>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div class="bg-white p-8 rounded-2xl shadow-xl text-center hover:shadow-2xl transition">
+        <div class="w-20 h-20 mx-auto rounded-full bg-indigo-300 mb-6"></div>
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Sarah Johnson</h4>
+        <p class="text-gray-500 text-sm mb-4">Homeowner</p>
+        <p class="text-gray-600">"Absolutely stunning furniture! My living room looks vibrant and cozy now. Highly recommend!"</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-xl text-center hover:shadow-2xl transition">
+        <div class="w-20 h-20 mx-auto rounded-full bg-pink-300 mb-6"></div>
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Michael Lee</h4>
+        <p class="text-gray-500 text-sm mb-4">Interior Designer</p>
+        <p class="text-gray-600">"Amazing designs and top-notch quality. Every piece tells a story!"</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-xl text-center hover:shadow-2xl transition">
+        <div class="w-20 h-20 mx-auto rounded-full bg-yellow-300 mb-6"></div>
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Emma Wilson</h4>
+        <p class="text-gray-500 text-sm mb-4">Architect</p>
+        <p class="text-gray-600">"Cozy Nest Living brings life and warmth into any space. Wonderful experience!"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%= render 'shared/navbar' %>

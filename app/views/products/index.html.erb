@@ -1,0 +1,120 @@
+<%= render 'shared/navbar' %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Search and Filter Section -->
+  <div class="mb-8 bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 p-6 rounded-lg shadow-lg">
+    <h1 class="text-3xl font-extrabold text-white mb-6">Discover Our Exciting Products</h1>
+    
+    <%= form_with url: products_path, method: :get, local: true, class: "space-y-4 md:space-y-0 md:flex md:space-x-4" do |f| %>
+      
+      <!-- Search Field -->
+      <div class="flex-grow">
+        <%= f.label :search, "Search Products", class: "sr-only" %>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <%= f.text_field :search, value: params[:search], placeholder: "Search by product name...", class: "block w-full pl-10 pr-3 py-2 border border-transparent rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="w-full md:w-64">
+        <%= f.label :category_id, "Filter by Category", class: "sr-only" %>
+        <%= f.select :category_id, options_for_select([["All Categories", ""]] + @categories.map { |c| [c.name, c.id] }, params[:category_id]), {}, class: "block w-full pl-3 pr-10 py-2 text-base border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm bg-indigo-50" %>
+      </div>
+
+      <!-- Sale Status Filter -->
+      <div class="w-full md:w-64">
+        <%= f.label :sale_status, "Sale Status", class: "sr-only" %>
+        <%= f.select :sale_status, options_for_select([["All", ""], ["On Sale", "on_sale"], ["Not On Sale", "not_on_sale"]], params[:sale_status]), {}, class: "block w-full pl-3 pr-10 py-2 text-base border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm bg-indigo-50" %>
+      </div>
+
+      <!-- New Arrivals Filter -->
+      <div class="flex items-center w-full md:w-auto">
+        <%= f.check_box :new_arrivals, { checked: params[:new_arrivals] == "1", class: "h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" } %>
+        <%= f.label :new_arrivals, "New Arrivals (3 days)", class: "ml-2 block text-sm text-white" %>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="w-full md:w-auto">
+        <%= f.submit "Apply Filters", class: "w-full md:w-auto inline-flex justify-center py-2 px-4 border border-transparent shadow-lg text-sm font-medium rounded-md text-white bg-pink-500 hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500" %>
+      </div>
+
+    <% end %>
+  </div>
+
+  <!-- Products Section -->
+  <% if @products.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <% @products.each do |product| %>
+        <%= link_to product_path(product), class: "block group transform hover:scale-105 transition-all duration-300" do %>
+          <div class="bg-gradient-to-r from-teal-400 via-blue-500 to-indigo-500 rounded-lg shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+            
+            <!-- Product Image -->
+            <div class="relative overflow-hidden">
+              <% if product.image.attached? %>
+                <%= image_tag product.image.variant(resize_to_limit: [400, 400]), class: "w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" %>
+              <% else %>
+                   <div class="bg-gray-300 rounded-xl flex items-center justify-center h-80 hover:bg-gray-400 transition-all">
+  <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmFzaGlvbiUyMGNsb3RoaW5nfGVufDB8fDB8fHww" class="w-full h-full object-cover rounded-xl" alt="No image available"/>
+</div>
+              <% end %>
+
+              <% if product.on_sale? %>
+                <div class="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">
+                  SALE
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Product Info -->
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-lg font-semibold text-white group-hover:text-yellow-100 transition-all">
+                  <%= product.name %>
+                </h3>
+                <p class="text-lg font-bold text-yellow-200">
+                  <%= number_to_currency(product.price) %>
+                </p>
+              </div>
+              <div class="mb-2">
+                <span class="inline-block bg-indigo-50 text-indigo-700 text-xs px-2 py-1 rounded">
+                  <%= product.category.name %>
+                </span>
+              </div>
+              <p class="mt-auto text-sm text-gray-300 line-clamp-2">
+                <%= product.description %>
+              </p>
+            </div>
+
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+    <!-- Pagination -->
+   
+    <div class="mt-8">
+    <%= paginate @products %>
+  </div>
+
+    
+
+  <% else %>
+    <!-- No Products Found -->
+    <div class="text-center py-12 bg-gradient-to-r from-red-400 to-orange-500 rounded-lg">
+      <svg class="mx-auto h-12 w-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <h3 class="mt-2 text-lg font-medium text-white">No products found</h3>
+      <p class="mt-1 text-sm text-white">Try adjusting your search or filter criteria.</p>
+      <div class="mt-6">
+        <%= link_to "Clear filters", products_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+      </div>
+    </div>
+  <% end %>
+
+</div>

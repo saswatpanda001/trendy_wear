@@ -1,0 +1,165 @@
+<%= render 'shared/navbar' %>
+
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto">
+    <!-- Checkout Header -->
+    <div class="mb-10 text-center">
+      <h1 class="text-4xl font-bold text-gray-900">Complete Your Order</h1>
+      <p class="mt-3 text-lg text-gray-600">Almost there! Just a few more details</p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Order Form - Left Column -->
+      <div class="lg:w-2/3">
+        <div class="bg-white rounded-xl shadow-sm p-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">Shipping & Payment</h2>
+          
+          <%= form_with(model: @order, url: checkout_index_path, local: true, html: { class: "space-y-6" }) do |form| %>
+            <% if @order.errors.any? %>
+              <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r">
+                <h3 class="text-red-800 font-medium flex items-center">
+                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <%= pluralize(@order.errors.count, "issue") %> with your order
+                </h3>
+                <ul class="mt-2 text-red-700 pl-7 list-disc">
+                  <% @order.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <!-- Shipping Address -->
+            <div class="space-y-1">
+              <h3 class="text-lg font-medium text-gray-800 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Shipping Address
+              </h3>
+              <%= form.text_area :address, required: true, 
+                    class: "mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                    rows: 3,
+                    placeholder: "Enter your full shipping address" %>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="space-y-1 pt-6">
+              <h3 class="text-lg font-medium text-gray-800 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                </svg>
+                Payment Method
+              </h3>
+              <div class="mt-4 space-y-3">
+                <div class="flex items-center">
+                  <%= form.radio_button :payment_method, 'Credit Card', class: "h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300" %>
+                  <%= form.label :payment_method_credit_card, "Credit Card", class: "ml-3 block text-sm font-medium text-gray-700" %>
+                </div>
+                <div class="flex items-center">
+                  <%= form.radio_button :payment_method, 'PayPal', class: "h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300" %>
+                  <%= form.label :payment_method_paypal, "PayPal", class: "ml-3 block text-sm font-medium text-gray-700" %>
+                </div>
+                <div class="flex items-center">
+                  <%= form.radio_button :payment_method, 'Bank Transfer', class: "h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300" %>
+                  <%= form.label :payment_method_bank_transfer, "Bank Transfer", class: "ml-3 block text-sm font-medium text-gray-700" %>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-6">
+              <%= form.submit "Place Order & Pay", 
+                    class: "w-full flex justify-center items-center py-4 px-6 border border-transparent rounded-xl shadow-sm text-lg font-medium text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Order Summary - Right Column -->
+      <div class="lg:w-1/3">
+        <div class="bg-white rounded-xl shadow-sm p-6 sticky top-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Your Order</h2>
+          
+          <div class="text-sm text-gray-500 mb-4 flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            Taxes calculated for: <span class="font-medium ml-1"><%= current_admin.province.name %></span>
+          </div>
+          
+          <!-- Order Items -->
+          <div class="divide-y divide-gray-200">
+            <% @cart.items.each do |item| %>
+              <% product = Product.find(item['product_id']) %>
+              <div class="py-4 flex items-start">
+                <div class="flex-shrink-0 h-16 w-16 rounded-lg overflow-hidden bg-gray-100">
+                  <% if product.image.attached? %>
+                    <%= image_tag product.image.variant(resize_to_limit: [100, 100]), class: "h-full w-full object-cover" %>
+                  <% else %>
+                    <div class="h-full w-full flex items-center justify-center text-gray-400">
+                      <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                    </div>
+                  <% end %>
+                </div>
+                <div class="ml-4 flex-1">
+                  <h3 class="text-sm font-medium text-gray-900"><%= product.name %></h3>
+                  <p class="text-sm text-gray-500 mt-1">Qty: <%= item['quantity'] %></p>
+                </div>
+                <div class="ml-4 text-sm font-medium text-gray-900">
+                  <%= number_to_currency(product.price * item['quantity']) %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <!-- Order Totals -->
+          <% if @province && @taxes %>
+            <div class="border-t border-gray-200 pt-4 mt-4 space-y-3">
+              <div class="flex justify-between text-base font-medium text-gray-700">
+                <span>Subtotal</span>
+                <span><%= number_to_currency(@subtotal) %></span>
+              </div>
+          
+              <% if @taxes[:gst] > 0 %>
+                <div class="flex justify-between text-sm text-gray-500">
+                  <span>GST (<%= number_to_percentage(@province.gst, precision: 2) %>)</span>
+                  <span><%= number_to_currency(@taxes[:gst]) %></span>
+                </div>
+              <% end %>
+          
+              <% if @taxes[:pst] > 0 %>
+                <div class="flex justify-between text-sm text-gray-500">
+                  <span>PST (<%= number_to_percentage(@province.pst, precision: 2) %>)</span>
+                  <span><%= number_to_currency(@taxes[:pst]) %></span>
+                </div>
+              <% end %>
+          
+              <% if @taxes[:hst] > 0 %>
+                <div class="flex justify-between text-sm text-gray-500">
+                  <span>HST (<%= number_to_percentage(@province.hst, precision: 2) %>)</span>
+                  <span><%= number_to_currency(@taxes[:hst]) %></span>
+                </div>
+              <% end %>
+          
+              <div class="flex justify-between text-sm text-gray-500 pt-2 border-t border-gray-200 mt-2">
+                <span>Total Tax</span>
+                <span><%= number_to_currency(@taxes[:total]) %></span>
+              </div>
+          
+              <div class="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-200 mt-2">
+                <span>Order Total</span>
+                <span><%= number_to_currency(@subtotal + @taxes[:total]) %></span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<%= form_with(model: [:backend, @product], local: true, html: { multipart: true }) do |form| %>
+  <% if @product.errors.any? %>
+    <div class="bg-red-100 border border-red-400 text-red-700 p-4 rounded-lg shadow-lg mb-6">
+      <h4 class="font-semibold text-xl"><%= pluralize(@product.errors.count, "error") %> prohibited this product from being saved:</h4>
+      <ul class="list-disc pl-6 mt-2">
+        <% @product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-6">
+    <!-- Name Field -->
+    <div>
+      <%= form.label :name, class: 'block text-lg font-semibold text-gray-800' %>
+      <%= form.text_field :name, class: 'mt-2 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500' %>
+    </div>
+
+    <!-- Description Field -->
+    <div>
+      <%= form.label :description, class: 'block text-lg font-semibold text-gray-800' %>
+      <%= form.text_area :description, class: 'mt-2 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500' %>
+    </div>
+
+    <!-- Price Field -->
+    <div>
+      <%= form.label :price, class: 'block text-lg font-semibold text-gray-800' %>
+      <%= form.number_field :price, step: 0.01, class: 'mt-2 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500' %>
+    </div>
+
+    <!-- Category Select -->
+    <div>
+      <%= form.label :category_id, class: 'block text-lg font-semibold text-gray-800' %>
+      <%= form.collection_select :category_id, @categories, :id, :name, 
+                                { prompt: 'Select a category' }, class: 'mt-2 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500' %>
+    </div>
+
+    <!-- Image Upload -->
+    <div>
+      <%= form.label :image, class: 'block text-lg font-semibold text-gray-800' %>
+      <%= form.file_field :image, class: 'mt-2 block w-full text-sm text-gray-700 file:py-3 file:px-4 file:border file:border-gray-300 file:rounded-lg file:text-sm file:bg-indigo-50 file:text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500' %>
+      
+      <% if @product.persisted? && @product.image.attached? %>
+        <div class="mt-4 flex items-center">
+          <%= image_tag @product.image, style: 'max-width: 200px;' %>
+          <div class="ml-4">
+            <%= form.check_box :remove_image, class: 'mr-2 leading-tight' %>
+            <%= form.label :remove_image, 'Remove image', class: 'text-sm text-gray-700' %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- On Sale -->
+    <div class="flex items-center space-x-3">
+      <%= form.check_box :on_sale, class: 'h-5 w-5 text-indigo-500 focus:ring-indigo-500' %>
+      <%= form.label :on_sale, 'On Sale', class: 'text-lg text-gray-800' %>
+    </div>
+
+    <!-- New Arrival -->
+    <div class="flex items-center space-x-3">
+      <%= form.check_box :new_arrival, class: 'h-5 w-5 text-indigo-500 focus:ring-indigo-500' %>
+      <%= form.label :new_arrival, 'New Arrival', class: 'text-lg text-gray-800' %>
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <%= form.submit class: 'w-full py-3 px-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg shadow-lg hover:from-indigo-700 hover:to-purple-700 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50' %>
+    </div>
+  </div>
+<% end %>
